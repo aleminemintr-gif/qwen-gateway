@@ -1,0 +1,23 @@
+{
+  "host": "127.0.0.1",
+  "port": 8080,
+  "admin_token": "REPLACE-WITH-32-HEX-CHARS",
+  "db_path": "state/gateway.db",
+  "default_model": "qwen",
+  "limits": {
+    "requests_per_day": 200,
+    "tokens_per_day": 400000,
+    "requests_per_minute": 20,
+    "max_concurrent": 4
+  },
+  "backends": [
+    {
+      "name": "primary",
+      "base_url": "https://your-endpoint.example/v1",
+      "api_key": "REPLACE-ME",
+      "model": "qwen",
+      "timeout_s": 180,
+      "dead_seconds": 30
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[Unit]
+Description=Qwen OpenAI-compatible gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=qwen
+Group=qwen
+WorkingDirectory=/opt/qwen-gateway
+Environment=GATEWAY_CONFIG=/etc/qwen-gateway/config.json
+Environment=DB_PATH=/var/lib/qwen-gateway/gateway.db
+ExecStart=/usr/bin/python3 -m gateway --config /etc/qwen-gateway/config.json
+Restart=on-failure
+RestartSec=3
+StateDirectory=qwen-gateway
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/qwen-gateway
+
+[Install]
+WantedBy=multi-user.target

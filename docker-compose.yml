@@ -1,0 +1,12 @@
+services:
+  qwen-gateway:
+    build: .
+    command: ["python3", "-m", "gateway", "--config", "/config/config.json"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?set ADMIN_TOKEN to a random 32+ character string}
+    volumes:
+      - ./config.json:/config/config.json:ro
+      - ./state:/app/state
+    restart: unless-stopped
